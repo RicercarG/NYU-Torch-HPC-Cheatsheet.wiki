@@ -211,7 +211,7 @@ Also never use `!pip install` in jupyter notebook, as it will install packages i
 
 
 ### Step2: Go to Open On Demand in your browser
-To run jupyter notebook on HPC, you have to use [open on demand](https://ood.hpc.nyu.edu/), and start an interactive juptyer notebook session.
+To run jupyter notebook on HPC, you have to use [open on demand](https://ood.torch.hpc.nyu.edu/), and start an interactive juptyer notebook session.
 
 The [official OOD guide](https://services.rt.nyu.edu/docs/hpc/ood/ood_intro/) has a nice illustration on how to use the gui. 
 
