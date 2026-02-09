@@ -18,7 +18,7 @@ Run the script for setting up
 ./run_setup.sh
 ```
 
-You will need to type in your project account. If you don't know, check [projects.hpc.nyu.edu](projects.hpc.nyu.edu), or ask your hpc sponser. It should be something like pr_torch_xxxxxx.
+You will need to type in your project account. If you don't know, check [projects.hpc.nyu.edu](https://projects.hpc.nyu.edu), or ask your hpc sponser. It should be something like pr_torch_xxxxxx.
 
 You can reconfigure it later by running `./run_setup.sh` again.
 
