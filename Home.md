@@ -30,8 +30,6 @@
 ## Lazy Launcher
 * [[Lazy Launcher Script Related|Trouble Shooting#lazy-launcher-script-related]]
 
-(Legend: 🔥 Stands for Frequently Asked by Beginners)
-
 # Advanced Topics
 * [[Bash Alias (shortcuts)|Useful Tricks#bash-alias-shortcuts]]
 * [[Some Useful Linux Commands|Useful Tricks#some-useful-linux-commands]]
