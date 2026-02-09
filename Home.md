@@ -33,7 +33,6 @@
 (Legend: 🔥 Stands for Frequently Asked by Beginners)
 
 # Advanced Topics
-* [[Setup ssh key pairs|Useful Tricks#setup-ssh-key-pairs]]
 * [[Bash Alias (shortcuts)|Useful Tricks#bash-alias-shortcuts]]
 * [[Some Useful Linux Commands|Useful Tricks#some-useful-linux-commands]]
 * [[Sending Files Across Devices|Useful Tricks#sending-files-across-devices]]
