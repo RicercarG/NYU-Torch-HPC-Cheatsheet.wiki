@@ -148,7 +148,7 @@ Then you can start running your python scripts. Just that easy.
 SLURM is a job scheduler that allows you to run your code in the background, and will keep running even if you close the terminal or vscode. This is **ideal for running large-scale experiments that take a long time to finish**. However the session will be terminated if your code has bugs, so make sure to test your code in interactive sessions first.
 
 ### Step0
-Have your singularity environment created using `clc`, and install all necessary packages.
+Have your singularity environment created and have all necessary packages installed, using the Interactive Session.
 
 ### Step1: Copy and Modify the sbatch template file.
 A sbatch template I wrote is located in `NYU-Torch-HPC-Cheatsheet/sbatch_template.slurm`
