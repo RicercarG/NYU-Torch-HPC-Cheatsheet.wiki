@@ -1,9 +1,4 @@
-If you are not interested in how HPC operates, and just want to set up a python environment to run your code, then use the following steps to get started.
-# Interactive Sessions
-
-Interactive session allows you to run your python code in the terminal just like you do on your local machine. This is **ideal for testing your code and debugging**. However the session will be terminated if you close the terminal or vscode. 
-
-## First Time Setup
+# First Time Setup
 ### Step1: Log in to torch in terminal/vscode
 Remember to connect to NYU VPN/Wifi. Replace `<netid>` with your own.
 ```
@@ -27,7 +22,9 @@ You will need to type in your project account. If you don't know, check [project
 
 You can reconfigure it later by running `./run_setup.sh` again.
 
-### Step4: Request an interactive CPU/GPU session
+# Create a new singularity container for conda
+
+### Step1: Request an interactive CPU/GPU session
 It's always a good practice to request for a CPU/GPU node before running any code, using:
 ```
 ./chsdevice.sh
@@ -48,7 +45,7 @@ You can use `cdv` wherever directory you are in.
 > - `Time (hours)`: This is the maximum time you can use the CPU/GPU node. I recommend 4 or 6 hours.
 
 
-### Step5: Setup the singularity environment with conda
+### Step2: Setup the singularity environment
 You can consider `singularity` as a container that wraps up all small programs in python libraries into one large file. In this way, you won't be bothered with errors cause by exceeding quota of file number. <br>
 Good news is that you don't have to setup singularity with conda installed from scratch any more. <br>
 Download the shell script for setting and launching singularity.
@@ -77,31 +74,26 @@ You can also use `clc` wherever directory you are in.
 > - `Open on demand jupyter notebook?`: The way of running jupyter notebook on hpc is using `open on demand`. Some operations need to be done to enable your conda environment to be recognized by notebook. Type 'y' to let the script do the work for you.
 
 
-### Step6: Activate the singularity and conda environment
-Run the sample script again, and type in your singularity folder name that you created in the previous step.
-```
-clc
-```
+### Step3: Activate the singularity and conda environment
+Run `clc` again, and type in your singularity folder name that you created
 
 >**What's the difference between Read and Write mode?**
 > - `Read and Write`: You can add files into the singularity. This is useful when you are setting up your conda environment. However, one singularity overlay can only be written by one process at a time. 
 > - `Read only`: You can only read the files in the singularity environment. This is useful when you want to use a pre-built singularity environment.
 
-If you see your terminal prompt changes to `singularity:~$`, then you are successfully activated the singularity environment.
+If you see your terminal prompt changes to `>Singularity:`, then you are successfully activated the singularity environment.
 
-### Step7: Double check the conda environment, and start coding
-When this script is finished, you will see a new folder in your scratch directory named as your singularity folder name. That's where everything used for running python is stored.
-
-Now you can activate conda by typing
+Now you need to activate the conda binary using
 ```
 source /ext3/env.sh
 ```
-or using the alias shortcut
+or the alias shortcut
 ```
 se
 ```
 
-And then, Check your conda path by
+### Step4: Double check the conda environment
+Check your conda path by
 ```
 which conda
 ```
@@ -115,38 +107,35 @@ You can also check python and pip using `which python` and `which pip`. Their pa
 
 Now you are all set. Install your python libaries, and run python using `python file.py`, just like you do in the terminal on your local machine. <br>Note that vscode python debugger won't work in HPC, so you have to test the code in vscode integrated terminal.
 
-> If you want to quit the singularity, or meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.
+> You can find your singularity folder in your scratch directory, containing images where this environment are stored. NEVER manually put anything else in this folder, or they will be deleted by the script.
 
-## Afterwards
-The next time you login to HPC after setting up, all you need to do are:
+> To quit singularity, simply type `quit` in terminal.
 
-**Step 1** 
+> If you meet meet any other problems, check the [[trouble shooting|Trouble Shooting]] guide.
 
-Change to your scratch directory:
 
-```
-cd /scratch/<netid>
-```
 
-**Step 2** 
+# Interactive Sessions
 
-Request a CPU/GPU node:
+Interactive session allows you to run your python code in the terminal just like you do on your local machine. This is **ideal for installing packages and debugging your code**. However the session will be terminated if you close the terminal or vscode. 
 
-`cdv` or `chsdevice.sh`
+### Step1
 
-**Step 3** 
+Request a CPU/GPU node: `cdv` or `chsdevice.sh`
 
-Activate/Create the singularity environment:
+### Step2
 
-`clc` or `chslauncher.sh`
+Activate/Create the singularity environment: `clc` or `chslauncher.sh`
 
-**Step 4** 
+### Step3
 
-Activate conda inside singularity (and also [activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) if necessary):
+Activate the conda binary: `se` or `source /ext3/env.sh`
 
-`se` or `source /ext3/env.sh`
+### Step4
 
-Then you can start testing your python scripts. Just that easy. 
+[Activate/create your conda environment](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html), e.g. `conda activate base`
+
+Then you can start running your python scripts. Just that easy. 
 
 >**Note for Custom CUDA builds**: If you built from a custom CUDA version and find that basic packages like `wget`, `curl`, `git`, `nano` are missing, you can install them using conda: `conda install -c conda-forge wget curl git nano`
 
@@ -158,26 +147,26 @@ Then you can start testing your python scripts. Just that easy.
 
 SLURM is a job scheduler that allows you to run your code in the background, and will keep running even if you close the terminal or vscode. This is **ideal for running large-scale experiments that take a long time to finish**. However the session will be terminated if your code has bugs, so make sure to test your code in interactive sessions first.
 
-### Step0: Have Your Singularity Environment Setup
-Same as all above, you should have your singularity environment ready before submitting a batch job. 
+### Step0
+Have your singularity environment created using `clc`, and install all necessary packages.
 
-### Step1: Open the template and modify it
+### Step1: Copy and Modify the sbatch template file.
 A sbatch template I wrote is located in `NYU-Torch-HPC-Cheatsheet/sbatch_template.slurm`
 
 Copy it to your project folder, and change the following:
 
-[1] Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
+[1] Read the comments, and configure the #sbatch headers in the template file.
 
-[2] Replace `YourSIFPATH.sif` with the path to your singularity image.
->These two paths will be printed when you activate singulairty environment using launcher script of this cheatsheet: `clc` or `chslauncher.sh`
+[2] Replace `YourEXT3PATH.ext3` with the path to your singularity overlay.
 
->After entering your singularity folder name, you will see paths to your overlay and singularity printed in green color. Paste them into the template accordingly.
+[3] Replace `YourSIFPATH.sif` with the path to your singularity image.
+>These two paths will be printed in green color when you activate singulairty environment using launcher script of this cheatsheet: `clc` or `chslauncher.sh`. Paste them into the template accordingly.
 
-[3] Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
+[4] Replace `REPLACE THIS WITH YOUR COMMANDS` with your actual python commands. All commands should be the same as you type in terminal in an interactive session.
 
 >For example, if you want to run `mycode.py`, then replace it with `python mycode.py`.
 
-### Step3: Submit the job, and wait for it to finish
+### Step2: Submit the job, and wait for it to finish
 To submit the job, run the command like below:
 ```
 sbatch sbatch_template.slurm
@@ -191,9 +180,7 @@ Anything printed in your code will be written to `slurm-******.out`
 
 # Open On Demand Jupyter Notebook 
 ### Step0: Make your singularity environment compatible with jupyter notebook
-You need to create a python environment that can be recognized by the notebook. Everything is the same as [[setting up/opening singularity environment for interactive sessions|Lazy Launcher#afterwards]]. 
-
-The only thing you should notice that type 'y' if prompted `Do you want to use this python environment in open on demand jupyter notebook?` when setting up a new singularity, or select `setup this environment for jupyter notebook in OOD` when launching existing singularity environment. 
+You need to configure an existing singularity environment by typing `clc`, and then select the `setup this environment for jupyter notebook in OOD` option
 
 This should only be done once for each singularity.
 
@@ -205,7 +192,7 @@ Then activate conda base environment before installing packages
 ```
 conda activate base
 ```
-You might find this redundant. However, empirically, if you don't, your package will not be recognized in jupyter notebook. (I'm not sure why this happens). 
+As far as I know, OOD can only activate your base conda environment, so install packages there.
 
 Also never use `!pip install` in jupyter notebook, as it will install packages in your home directory rather than in singularity, which will exceed your quota. 
 
