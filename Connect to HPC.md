@@ -13,7 +13,7 @@ If you want to learn more, there are lots of linux beginner guide online. Pick a
 Vim is the default text editor in HPC. It's not mendatory, but learning vim will make life much easier. I personally recommend this [guide](https://github.com/iggredible/Learn-Vim?tab=readme-ov-file). You can also learn vim through playing a [video game](https://vim-adventures.com/)
 
 ### VS Code (Or any other editor that supports openssh, like Cursor)
-Easy to edit your code on remote server. 
+The easiest tool for editting your code on remote server. 
 
 For Torch HPC, you may need to login with microsoft auth several times. If you find it annoying, please check [https://github.com/wenboluu/Ignition](https://github.com/wenboluu/Ignition) out for a work around.
 
@@ -26,8 +26,36 @@ ssh <netid>@login.torch.hpc.nyu.edu
 ```
 Replace `<netid>` with your own. 
 
-### Option2: Connect through vscode
-WIP
+### Option2: Connect through vscode/cursor/...
+**Step1:** 
+Install Remote-SSH extension. After installation, turn on `Remote.SSH: Show Login Terminal` in vscode/cursor setting.
+
+**Step2:** 
+Switch to `Remote Explorer` in left side panel, hover your mouse on the "SSH" tab, and click the "+" sign to add a new ssh connection.
+Follow the instruction on UI, and type in `ssh <netid>@login.torch.hpc.nyu.edu`. Replace `<netid>` with your own.
+
+If the `~/.ssh/config` file is automatically opened (e.g. when using cursor), then within that file, append the following lines:
+
+```
+Host torch
+  HostName login.torch.hpc.nyu.edu
+  User <netid>
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
+```
+
+Replace <netid> here with your own.
+Now you should find "torch" under "ssh targets" in the left side panel.
+
+**Step3:**
+When connecting to torch, pay attention to the botton pannel. Follow the authentication instructions printed in the terminal.
+
+**Step4:**
+Click "Open Folder" on the left panel, and type in your folder. Normally you should type `/scratch/<netid>/`. Replace `<netid>` with your own.
+
+Now you are connected to the scratch folder and have fun coding!
+
 
 ## HPC File System
 There are four main directories in HPC:

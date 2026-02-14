@@ -21,17 +21,18 @@ Host *.hpc.nyu.edu
 ```
 Now you can login HPC without seeing the warning.
 
-# Could not login server through vscode
-If you successfully logged in HPC through vscode before, but now you cannot it is most probably because of [Disk quota exceeded|Trouble Shooting#disk-quota-exceeded]. You can login with terminal and check disk quota using `myquota`. 
+# Could not login server through vscode/cursor
+If you successfully logged in HPC through vscode/cursor before, but now you cannot it is most probably because of [Disk quota exceeded|Trouble Shooting#disk-quota-exceeded]. You can login with terminal and check disk quota using `myquota`. 
 
-If you find `.vscode-server` contains a lot of files, then delete them:
+If you find `.vscode-server` (or maybe `.cursor-server`) contains a lot of files, then delete them:
+
 ```
 rm -rf .vscode-server
 ```
 
 The reason is mainly because you installed too many extensions in vscode. After delecting `.vscode-server`, all extensions on HPC vscode will be removed (it won't affect vscode on your local machine).
 
-TODO: there's a work around to move `.vscode-server` to scratch folder
+TODO: there's a work around to move `.vscode-server` to scratch folder.
 
 
 # How Can I quit?
