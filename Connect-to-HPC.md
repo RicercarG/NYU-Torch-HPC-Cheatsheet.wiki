@@ -136,7 +136,7 @@ Now click the **<span style="color: blue">New SSH Key</span>** button, paste you
 
 Finally, check the permission to Read/write if applicable.
 
-:tada: Congratulations! You have logged in to GitHub on Greene HPC!
+:tada: Congratulations! You have logged in to GitHub on Torch HPC!
 
 
 ***
