@@ -1,16 +1,16 @@
-## Prerequisits
+## Prerequisites
 ### Apply for NYU HPC Account
 Just follow the [official guide](https://services.rt.nyu.edu/docs/hpc/getting_started/getting_and_renewing_an_account/). If you are a NYU student, you do need a faculty sponsor to apply for an account.
 
 In addition, you need a project account to request for CPU and GPU allocation. Visit [projects.hpc.nyu.edu](projects.hpc.nyu.edu), and you should find your allocation attribute `slurm_account_name`, e.g. torch_pr_xxxxxxxx.
 
 ### Basic Linux commands
-The most frequently used liunx commands are covered in [Hammond Liu's HPC Notes](https://abstracted-crime-34a.notion.site/Basic-Command-e8c7524b71344c4aaede6786b451e83a).
+The most frequently used Linux commands are covered in [Hammond Liu's HPC Notes](https://abstracted-crime-34a.notion.site/Basic-Command-e8c7524b71344c4aaede6786b451e83a).
 
 If you want to learn more, there are lots of linux beginner guide online. Pick anyone you like, for example the cheat sheet from [GeeksforGeeks](https://www.geeksforgeeks.org/linux-commands-cheat-sheet/). Or just ask chatGPT, it knows everything.
 
 ### Vim
-Vim is the default text editor in HPC. It's not mendatory, but learning vim will make life much easier. I personally recommend this [guide](https://github.com/iggredible/Learn-Vim?tab=readme-ov-file). You can also learn vim through playing a [video game](https://vim-adventures.com/)
+Vim is the default text editor in HPC. It's not mandatory, but learning vim will make life much easier. I personally recommend this [guide](https://github.com/iggredible/Learn-Vim?tab=readme-ov-file). You can also learn vim through playing a [video game](https://vim-adventures.com/)
 
 ### VS Code (Or any other editor that supports openssh, like Cursor)
 The easiest tool for editting your code on remote server. 
@@ -77,7 +77,7 @@ This is where you can archive your large data. Avoid storing large number of sma
 
 ## Connect to GitHub Using SSH Keys
 
-> Refering to the github official guide: [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+> Referencing to the github official guide: [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
 
 **Step1: Generate new SSH Key**
 
@@ -94,7 +94,7 @@ Then, You will be prompted:
 > Enter a file in which to save the key ($HOME/.ssh/id_ed25519):
 ```
 
-Press `Enter` to use the defualt key path of `$HOME/.ssh/id_ed25519`, or you can type your own desired path.
+Press `Enter` to use the default key path of `$HOME/.ssh/id_ed25519`, or you can type your own desired path.
 
 Now if you go to folder `~/.ssh`, you may find files `id_ed25519` and `id_ed25519.pub`, which are your generated ssh keypair.
 
@@ -136,7 +136,7 @@ Now click the **<span style="color: blue">New SSH Key</span>** button, paste you
 
 Finally, check the permission to Read/write if applicable.
 
-:tada: Congratulations! Your've logged in to GitHub on Greene HPC!
+:tada: Congratulations! You have logged in to GitHub on Greene HPC!
 
 
 ***

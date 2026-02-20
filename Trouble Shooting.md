@@ -9,7 +9,7 @@ IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
 Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 It is also possible that a host key has just been changed.
 ```
-when trying to login HPC, don't be alarmed. That's an issue caused by HPC having multiple login nodes. Check the [offical guide for ssh configuration](https://sites.google.com/nyu.edu/nyu-hpc/training-support/general-hpc-topics/tunneling-and-x11-forwarding) if you are interested.
+when trying to login HPC, don't be alarmed. That's an issue caused by HPC having multiple login nodes. Check the [official guide for ssh configuration](https://sites.google.com/nyu.edu/nyu-hpc/training-support/general-hpc-topics/tunneling-and-x11-forwarding) if you are interested.
 
 
 To avoid this, simply open ssh config file at `~/.ssh/config` **on your local machine** with your favorite text editor (you might need to create a config file if it doesn't exist), and add the following lines:
@@ -22,7 +22,7 @@ Host *.hpc.nyu.edu
 Now you can login HPC without seeing the warning.
 
 # Could not login server through vscode/cursor
-If you successfully logged in HPC through vscode/cursor before, but now you cannot it is most probably because of [Disk quota exceeded|Trouble Shooting#disk-quota-exceeded]. You can login with terminal and check disk quota using `myquota`. 
+If you successfully logged in HPC through vscode/cursor before, but now you cannot it's most probably because of [Disk quota exceeded|Trouble Shooting#disk-quota-exceeded]. You can login with terminal and check disk quota using `myquota`. 
 
 If you find `.vscode-server` (or maybe `.cursor-server`) contains a lot of files, then delete them:
 
@@ -30,7 +30,7 @@ If you find `.vscode-server` (or maybe `.cursor-server`) contains a lot of files
 rm -rf .vscode-server
 ```
 
-The reason is mainly because you installed too many extensions in vscode. After delecting `.vscode-server`, all extensions on HPC vscode will be removed (it won't affect vscode on your local machine).
+The reason is mainly because you installed too many extensions in vscode. After deleting `.vscode-server`, all extensions on HPC vscode will be removed (it won't affect vscode on your local machine).
 
 TODO: there's a work around to move `.vscode-server` to scratch folder.
 
@@ -73,21 +73,21 @@ Find the `<jobid>`, and then kill that job using
 ```
 scancel <jobid>
 ```
-You do have to require for the CPU/GPU again, but that's the only way to solve this issue.
+You'll have to request the CPU/GPU again, but that's the only way to solve this issue.
 
 ### 2. If the overlay is opened in a login node:
 Unfortunately you have to **delete the overlay** and start again.
 
-If you set up the singularity with my bash script, you can simply reset the singularity environemnt by rerunning the script
+If you set up the singularity with my bash script, you can simply reset the singularity environment by rerunning the script
 ```
 ./chslauncher.sh
 ```
- and select `reinstall singularity env`. However, you do have to reinstall the python packages you installed before.
+ and select `reinstall singularity env`. However, you'll have to reinstall the python packages you installed before.
 
 ### Some Extra tips:
 > The command for opening the singularity environment is: `singularity exec --nv --bind $data_dir --overlay $overlay:rw $singularity_file /bin/bash`, here `:rw` stands for `Read and Write` mode, and you can change it to `:ro` for `Read only` mode.
 
->An singularity overlay could only be opened in multiple processes using `Read Only` mode.
+>A singularity overlay could only be opened in multiple processes using `Read Only` mode.
 
 >The recommended way is to open the overlay in `Read and Write` mode in CPU/GPU node only when you want to install python packages, and open in `Read only` mode in all other cases.
 
@@ -119,7 +119,7 @@ Delete files in `$Home` (most probably python packages), then you will be fine
 
 # Out of Memory Error
 ## Check GPU Status
-When encounting error of "CUDA out of memory", you might want to monitor the GPU memory usage. You can check the GPU memory usage by:
+When encountering error of "CUDA out of memory", you might want to monitor the GPU memory usage. You can check the GPU memory usage by:
 ```
 nvidia-smi
 ```
@@ -127,7 +127,7 @@ or watch in realtime using
 ```
 watch -n 1 nvidia-smi
 ```
-I personally recommend logging in the same GPU node using two terminals, one for running your code, the other for monitoring the GPU memory usage. It's easy to do in both terminal and vscode integrated terminal. <br>
+I personally recommend logging into the same GPU node using two terminals, one for running your code, the other for monitoring the GPU memory usage. It's easy to do in both terminal and vscode integrated terminal. <br>
 Check [this](#how-can-i-jump-back-when-kicked-off-by-accident) for how to jump to the desired node.
 
 ## Check CPU Status

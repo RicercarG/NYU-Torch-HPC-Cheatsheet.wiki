@@ -1,6 +1,6 @@
 # Connect to Torch HPC
 
-* [[Prerequisits|Connect to HPC#prerequisits]]
+* [[Prerequisites|Connect to HPC#prerequisits]]
 * [[Access HPC|Connect to HPC#access-hpc]]
 * [[HPC File System|Connect to HPC#hpc-file-system]]
 * [[Connect to GitHub Using SSH Keys|Connect to HPC#connect-to-github-using-ssh-keys]]

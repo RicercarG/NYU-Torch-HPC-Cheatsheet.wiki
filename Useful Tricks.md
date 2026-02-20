@@ -1,14 +1,14 @@
 # Bash Alias (shortcuts)
 You can create shortcuts for frequently used commands.
-If you set up with lazy launcher, then some basic alias have already been created.
+If you set up with lazy launcher, then some basic aliases have already been created.
 
-1. Open the bash profile `.bashrc` with your favorite text editor. The file is located in your `home` directory.
+1. Open the bash profile `.bashrc` with your favorite text editor. The file is located in your home directory.
     For example, you can open it with `vim` by typing:
     ```
     vim ~/.bashrc
     ```
 
-2. Add custom aliases at the end of the file. You can check [Hammond's guide](https://abstracted-crime-34a.notion.site/63aae4cc39904d11a5c744f480a42017?v=261a410e1fe24d0294ed744c21a41015&p=9e060b23365648f9bc6533007743e941&pm=s) or ask chatgpt for more. Here are some examples:
+2. Add custom aliases at the end of the file. You can check [Hammond's guide](https://abstracted-crime-34a.notion.site/63aae4cc39904d11a5c744f480a42017?v=261a410e1fe24d0294ed744c21a41015&p=9e060b23365648f9bc6533007743e941&pm=s) or ask ChatGPT for more. Here are some examples:
     ```
     # for modifying bashrc with vim
     alias vrc='vim ~/.bashrc'
@@ -23,7 +23,7 @@ If you set up with lazy launcher, then some basic alias have already been create
     alias lsdu='du -d 1 . -h'
     alias lsfn='for d in $(find $(pwd) -maxdepth 1 -mindepth 1 -type d | sort -u); do n_files=$(find $d | wc -l); echo $d $n_files; done'
 
-    # add shortcut for opening cheatsheet scipts
+    # add shortcut for opening cheatsheet scripts
     alias cdv='/scratch/$USER/NYU-Torch-HPC-Cheatsheet/chsdevice.sh'
     alias clc='/scratch/$USER/NYU-Torch-HPC-Cheatsheet/chslauncher.sh'
     ```
@@ -63,12 +63,12 @@ setfacl -Rm u:user2:rwx /scratch/user1/project/weights
 
 
 # Sending Files Across Devices
-You can send files easilty between your local machine and HPC.
+You can send files easily between your local machine and HPC.
 
-## Option1: rsync or rclone
+## Option 1: rsync or rclone
 Follow the official instructions for [Data Transfers](https://services.rt.nyu.edu/docs/hpc/storage/data_transfers/)
 
-## Option2: scp
+## Option 2: scp
 As an alternative to rsync, scp is good for sending small files.
 
 Suppose you want to send a file from HPC to your local machine, then **in the terminal of your local machine**.
@@ -102,7 +102,7 @@ If your project workflow involves AWS, for example, you want to use AWS S3 to st
     ```
 
 2. Configure Profile
-    After installing the AWS CLI, you need to configure your profile. You will be prompted to enter your credentials. Ask GPT for help if you are not sure about what to enter.
+    After installing the AWS CLI, you need to configure your profile. You will be prompted to enter your credentials. Ask ChatGPT for help if you are not sure about what to enter.
     - For regular AWS account, you can use the following command:
     ```
     aws configure

@@ -1,4 +1,4 @@
-If you want to manually set up your conda environment, follow the offical instructions on [HPC Home](https://sites.google.com/nyu.edu/nyu-hpc/home?authuser=0). Here I made an index for all guides needed for running python on HPC.
+If you want to manually set up your conda environment, follow the official instructions on [HPC Home](https://sites.google.com/nyu.edu/nyu-hpc/home?authuser=0). Here I've made an index for all guides needed for running python on HPC.
 
 # Access HPC
 * [Connecting to the HPC Cluster](https://services.rt.nyu.edu/docs/hpc/connecting_to_hpc/connecting_to_hpc/)
@@ -8,4 +8,4 @@ If you want to manually set up your conda environment, follow the offical instru
 * [Jupyter Notebook with Conda/Singularity in Open On Demand](https://services.rt.nyu.edu/docs/hpc/ood/jupyter_with_conda_singularity/)
 
 # Misc
-* [Best Practice on Storage](https://services.rt.nyu.edu/docs/hpc/storage/best_practices/)
+* [Best Practices on Storage](https://services.rt.nyu.edu/docs/hpc/storage/best_practices/)
